@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/historyFragment">
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.myapplication.ui.history.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history">
+
+        <action
+            android:id="@+id/action_historyFragment_to_habitsFragment"
+            app:destination="@id/habitsFragment" />
+
+        <action
+            android:id="@+id/action_historyFragment_to_createHabitFragment"
+            app:destination="@id/createHabitFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/habitsFragment"
+        android:name="com.example.myapplication.ui.habits.HabitsFragment"
+        android:label="Habits"
+        tools:layout="@layout/fragment_habits">
+
+        <!-- ПЕРЕДАЄМО CATEGORY -->
+        <action
+            android:id="@+id/action_habitsFragment_to_createHabitFragment"
+            app:destination="@id/createHabitFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createHabitFragment"
+        android:name="com.example.myapplication.ui.create.CreateHabitFragment"
+        android:label="Create Habit"
+        tools:layout="@layout/fragment_create_habit">
+
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Регулярна" />
+    </fragment>
+
+</navigation>
